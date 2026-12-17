@@ -1,0 +1,2 @@
+-- No-op. This migration only re-asserts columns/constraints owned by 040/041/042;
+-- rolling those back is the job of 040/041/042's own down migrations, not this one.

@@ -1,0 +1,1 @@
+ALTER TABLE prescriptions DROP COLUMN clinical_difference_statement;

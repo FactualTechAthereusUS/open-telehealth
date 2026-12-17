@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Your order is in</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <![endif]-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&family=Pinyon+Script&display=swap');
+
+    /* ---------- resets ---------- */
+    html, body { margin:0 !important; padding:0 !important; height:100% !important; width:100% !important; }
+    * { -ms-text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+    table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; border-collapse:collapse !important; }
+    img { -ms-interpolation-mode:bicubic; border:0; height:auto; line-height:100%; outline:none; text-decoration:none; display:block; }
+    a { text-decoration:none; }
+    .es-btn a { text-decoration:none; }
+
+    /* ---------- design tokens ---------- */
+    :root {
+      --ink:#191420;
+      --ink-soft:#6b6870;
+      --paper:#ffffff;
+      --paper-2:#faf9fb;
+      --line:#eceaef;
+      --coral-top:#ff6971;
+      --coral-bottom:#ff9475;
+      --free:#ff6f75;
+      --visa:#1a1f71;
+    }
+
+    body { background:#ffffff; font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .wrapper { width:100%; background:#ffffff; }
+    .container { width:100%; max-width:600px; margin:0 auto; background:#ffffff; }
+
+    .serif { font-family:'Alegreya', Georgia, 'Times New Roman', serif; }
+    .script { font-family:'Pinyon Script', 'Snell Roundhand', 'Segoe Script', cursive; }
+
+    /* hero */
+    .hero { position:relative; }
+    .hero-img { width:100%; max-width:600px; display:block; }
+
+    /* order card */
+    .card { border:1px solid var(--line); border-radius:20px; background:#ffffff; }
+
+    /* timeline */
+    .rail { border-left:2px dashed rgba(25,20,32,0.85); }
+    .dot { width:16px; height:16px; background:#191420; border-radius:50%; display:inline-block; }
+    .badge { display:inline-block; background:#ffffff; border-radius:999px; padding:11px 24px; font-family:'Manrope',sans-serif; font-weight:800; font-size:17px; letter-spacing:0.06em; color:#191420; }
+
+    /* cta button */
+    .btn { background:#0d0b10; border-radius:999px; }
+    .btn a { display:block; padding:20px 24px; font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; letter-spacing:0.14em; color:#ffffff; text-align:center; }
+
+    /* ---------- mobile ---------- */
+    @media only screen and (max-width:480px) {
+      .container { width:100% !important; min-width:0 !important; }
+      u ~ div .container { width:100% !important; }
+      .px { padding-left:22px !important; padding-right:22px !important; }
+      .stack { display:block !important; width:100% !important; }
+      .stack-r { display:block !important; width:100% !important; padding-top:26px !important; }
+      .h-script { font-size:50px !important; }
+      .h-sub { font-size:25px !important; }
+      .hero-bg { height:560px !important; }
+      .hero-in { height:560px !important; }
+      .h-thanks { font-size:33px !important; }
+      .h-serif { font-size:31px !important; line-height:1.15 !important; overflow-wrap:break-word !important; word-break:normal !important; }
+      .h-portal { font-size:23px !important; }
+      .vial-tilt { width:150px !important; }
+      .badge { font-size:15px !important; padding:10px 18px !important; }
+      .same-price { font-size:16px !important; letter-spacing:0.03em !important; overflow-wrap:break-word !important; }
+      .hide-mobile { display:none !important; max-height:0 !important; overflow:hidden !important; }
+    }
+
+    /* ---------- dark mode ---------- */
+    @media (prefers-color-scheme: dark) {
+      .dm-body { background:#0d0c0f !important; }
+      .footer-lock { background:#000000 !important; background-color:#000000 !important; }
+      body, .wrapper { background:#0d0c0f !important; }
+      .container { background:#141216 !important; }
+      .dm-paper { background:#141216 !important; }
+      .dm-ink { color:#f4f2f6 !important; }
+      .dm-soft { color:#a3a0a8 !important; }
+      .card { background:#1c1a20 !important; border-color:#2c2a31 !important; }
+      .dm-line { border-color:#2c2a31 !important; }
+      .dm-thumb-bg { background:#26232b !important; }
+      .badge { background:#f4f2f6 !important; color:#191420 !important; }
+      .dm-footer { background:#141216 !important; }
+      .dm-visa { background:#ffffff !important; }
+      .dm-line-bg { background:#2c2a31 !important; }
+      .dm-track-dot { border-color:#3a3740 !important; }
+      .wave-paper { fill:#141216 !important; }
+      /* keep the CTA button dark with white text in dark mode */
+      .btn, td.btn { background-color:#0d0b10 !important; }
+      .btn-a { background-color:#0d0b10 !important; color:#ffffff !important; }
+      .dm-head { background:#141216 !important; }
+      .logo-light { display:none !important; max-height:0 !important; overflow:hidden !important; }
+      .logo-dark { display:block !important; max-height:none !important; width:auto !important; }
+    }
+    [data-ogsc] .wave-paper { fill:#141216 !important; }
+    [data-ogsc] .card { background:#1c1a20 !important; }
+    [data-ogsc] .btn, [data-ogsb] .btn { background-color:#0d0b10 !important; }
+    [data-ogsc] .btn-a { color:#ffffff !important; }
+    [data-ogsc] body, [data-ogsc] .wrapper { background:#0d0c0f !important; }
+    [data-ogsc] .dm-body { background:#0d0c0f !important; }
+    [data-ogsc] .dm-head { background:#141216 !important; }
+    [data-ogsc] .logo-light { display:none !important; max-height:0 !important; overflow:hidden !important; }
+    [data-ogsc] .logo-dark { display:block !important; max-height:none !important; width:auto !important; }
+    [data-ogsc] .footer-lock, [data-ogsb] .footer-lock { background:#000000 !important; background-color:#000000 !important; }
+    [data-ogsc] .container, [data-ogsc] .dm-paper { background:#141216 !important; }
+    [data-ogsc] .dm-ink { color:#f4f2f6 !important; }
+    [data-ogsc] .dm-soft { color:#a3a0a8 !important; }
+    [data-ogsc] .card { background:#1c1a20 !important; border-color:#2c2a31 !important; }
+  </style>
+</head>
+<body>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#f2f1f4;">
+    You're in, {{.PatientName}}. Your order is confirmed and your program starts now.
+    &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+  </div>
+
+  <center class="wrapper" style="width:100%;background:#ffffff;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+      <tr>
+        <td align="center" style="padding:0;">
+          <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td width="600"><![endif]-->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="container" style="width:100%;max-width:600px;background:#ffffff;">
+
+            <!-- ================= HERO (bulletproof background image: logo + text overlay ON the photo in Gmail/Apple/Yahoo, VML for Outlook, solid dark fallback) ================= -->
+            <tr>
+              <td class="hero-bg" background="{{.AssetsBaseURL}}/order-confirmation/hero-overlay.jpg" bgcolor="#0d0c0f" valign="top" height="885" style="height:885px;background-color:#0d0c0f;background-image:url('{{.AssetsBaseURL}}/order-confirmation/hero-overlay.jpg');background-position:center center;background-size:cover;background-repeat:no-repeat;">
+                <!--[if gte mso 9]>
+                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:885px;">
+                  <v:fill type="frame" src="{{.AssetsBaseURL}}/order-confirmation/hero-overlay.jpg" color="#0d0c0f" />
+                  <v:textbox inset="0,0,0,0">
+                <![endif]-->
+                <table role="presentation" width="100%" height="885" cellpadding="0" cellspacing="0" border="0" class="hero-in" style="height:885px;width:100%;table-layout:fixed;">
+                  <tr>
+                    <td height="96" valign="top" align="center" style="height:96px;padding:34px 0 0 0;text-align:center;">
+                      <img src="{{.AssetsBaseURL}}/brand/yourcompany-logo-white.png" alt="yourcompany" width="150" style="width:150px;max-width:150px;height:auto;display:inline-block;">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td valign="bottom" align="center" class="px" style="padding:0 20px 46px 20px;">
+                      <div class="script h-script" style="font-family:'Pinyon Script',cursive;font-size:72px;line-height:1.0;color:#ffffff;text-shadow:0 2px 16px rgba(0,0,0,0.55);overflow-wrap:break-word;">You're in, {{.PatientName}}</div>
+                      <div class="h-sub" style="font-family:'Manrope',sans-serif;font-weight:800;font-size:32px;line-height:1.15;color:#ffffff;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,0.5);overflow-wrap:break-word;">Your program starts now.</div>
+                    </td>
+                  </tr>
+                </table>
+                <!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
+              </td>
+            </tr>
+
+            <!-- fallback text hero for MSO / no-CSS clients is intentionally omitted for brevity -->
+
+            <!-- ================= THANKS ================= -->
+            <tr>
+              <td class="px dm-paper" style="background:#ffffff;padding:44px 40px 6px 40px;">
+                <div class="h-thanks dm-ink" style="font-family:'Manrope',sans-serif;font-weight:800;font-size:40px;line-height:1.05;color:#191420;letter-spacing:-0.01em;">Thanks, {{.PatientName}}.</div>
+                <div class="dm-soft" style="font-family:'Manrope',sans-serif;font-weight:500;font-size:16px;line-height:1.55;color:#6b6870;margin-top:14px;">Your order is in. We'll email you the moment your physician review is complete.</div>
+              </td>
+            </tr>
+
+            <!-- ================= PROGRESS TRACKER ================= -->
+            <tr>
+              <td class="px dm-paper" style="background:#ffffff;padding:26px 30px 12px 30px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                      <td width="25%" valign="top" style="width:25%;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td style="font-size:0;line-height:0;">&nbsp;</td>
+                            <td width="28" valign="middle" align="center" style="width:28px;font-size:0;line-height:0;"><div style="width:28px;height:28px;margin:0 auto;border-radius:50%;background:#0d0b10;text-align:center;line-height:28px;mso-line-height-rule:exactly;"><span style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#ffffff;line-height:28px;">&#10003;</span></div></td>
+                            <td valign="middle" style="font-size:0;line-height:0;">
+                              <div class="dm-line-bg" style="height:2px;line-height:2px;font-size:0;mso-line-height-rule:exactly;background:#e4e2e8;">&nbsp;</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td colspan="3" align="center" valign="top" style="padding-top:12px;">
+                              <div class="dm-ink trk-label" style="font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.03em;color:#191420;text-transform:uppercase;">Order Placed</div>
+                            <div class="trk-date" style="font-family:'Manrope',sans-serif;font-weight:600;font-size:10px;color:#9a97a0;margin-top:3px;">({{.OrderDate}})</div>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td width="25%" valign="top" style="width:25%;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td valign="middle" style="font-size:0;line-height:0;">
+                              <div class="dm-line-bg" style="height:2px;line-height:2px;font-size:0;mso-line-height-rule:exactly;background:#e4e2e8;">&nbsp;</div>
+                            </td>
+                            <td width="28" valign="middle" align="center" style="width:28px;font-size:0;line-height:0;"><div class="dm-track-dot" style="width:24px;height:24px;margin:0 auto;border:2px solid #d8d5dd;border-radius:50%;background:#ffffff;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</div></td>
+                            <td valign="middle" style="font-size:0;line-height:0;">
+                              <div class="dm-line-bg" style="height:2px;line-height:2px;font-size:0;mso-line-height-rule:exactly;background:#e4e2e8;">&nbsp;</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td colspan="3" align="center" valign="top" style="padding-top:12px;">
+                              <div class="dm-soft trk-label" style="font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.03em;color:#6b6870;text-transform:uppercase;">Physician Review</div>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td width="25%" valign="top" style="width:25%;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td valign="middle" style="font-size:0;line-height:0;">
+                              <div class="dm-line-bg" style="height:2px;line-height:2px;font-size:0;mso-line-height-rule:exactly;background:#e4e2e8;">&nbsp;</div>
+                            </td>
+                            <td width="28" valign="middle" align="center" style="width:28px;font-size:0;line-height:0;"><div class="dm-track-dot" style="width:24px;height:24px;margin:0 auto;border:2px solid #d8d5dd;border-radius:50%;background:#ffffff;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</div></td>
+                            <td valign="middle" style="font-size:0;line-height:0;">
+                              <div class="dm-line-bg" style="height:2px;line-height:2px;font-size:0;mso-line-height-rule:exactly;background:#e4e2e8;">&nbsp;</div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td colspan="3" align="center" valign="top" style="padding-top:12px;">
+                              <div class="dm-soft trk-label" style="font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.03em;color:#6b6870;text-transform:uppercase;">Pharmacy</div>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                      <td width="25%" valign="top" style="width:25%;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td valign="middle" style="font-size:0;line-height:0;">
+                              <div class="dm-line-bg" style="height:2px;line-height:2px;font-size:0;mso-line-height-rule:exactly;background:#e4e2e8;">&nbsp;</div>
+                            </td>
+                            <td width="28" valign="middle" align="center" style="width:28px;font-size:0;line-height:0;"><div class="dm-track-dot" style="width:24px;height:24px;margin:0 auto;border:2px solid #d8d5dd;border-radius:50%;background:#ffffff;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</div></td>
+                            <td style="font-size:0;line-height:0;">&nbsp;</td>
+                          </tr>
+                          <tr>
+                            <td colspan="3" align="center" valign="top" style="padding-top:12px;">
+                              <div class="dm-soft trk-label" style="font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.03em;color:#6b6870;text-transform:uppercase;">Shipped</div>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ================= ORDER CARD ================= -->
+            <tr>
+              <td class="px dm-paper" style="background:#ffffff;padding:30px 40px 8px 40px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" style="border:1px solid #eceaef;border-radius:20px;background:#ffffff;">
+                  <!-- product row -->
+                  <tr>
+                    <td style="padding:22px 24px 20px 24px;">
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td valign="top" width="88" style="width:88px;">
+                            <div class="dm-thumb-bg" style="width:76px;height:76px;border-radius:14px;background:#ece9f5;overflow:hidden;">
+                              <img src="{{.AssetsBaseURL}}/order-confirmation/vial-thumb.jpg" alt="{{.ProductName}} vial" width="76" style="width:76px;height:76px;object-fit:cover;display:block;">
+                            </div>
+                          </td>
+                          <td valign="top" style="padding-left:6px;">
+                            <div class="dm-ink" style="font-family:'Manrope',sans-serif;font-weight:700;font-size:19px;line-height:1.25;color:#191420;">{{.PlanLabel}}</div>
+                            <div class="dm-soft" style="font-family:'Manrope',sans-serif;font-weight:500;font-size:14px;color:#6b6870;margin-top:8px;">
+                              <span style="display:inline-block;vertical-align:-2px;margin-right:6px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 11a8 8 0 1 0-1.5 5" stroke="#8b8890" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" stroke="#8b8890" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                              </span>Ships every 28 days &middot; {{.VialsLabel}}
+                            </div>
+                            <div class="dm-soft" style="font-family:'Manrope',sans-serif;font-weight:500;font-size:14px;color:#6b6870;margin-top:6px;">{{.VialsLabel}} &middot; {{.Subtotal}} <span style="color:#a3a0a8;">({{.PricePerVial}}/vial)</span></div>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- divider -->
+                  <tr><td style="padding:0 24px;"><div class="dm-line" style="border-top:1px solid #eceaef;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+                  <!-- totals -->
+                  <tr>
+                    <td style="padding:18px 24px 4px 24px;">
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'Manrope',sans-serif;">
+                        <tr>
+                          <td class="dm-ink" style="font-weight:500;font-size:16px;color:#3a3740;padding:6px 0;">Subtotal</td>
+                          <td class="dm-ink" align="right" style="font-weight:600;font-size:16px;color:#191420;padding:6px 0;">{{.Subtotal}}</td>
+                        </tr>
+                        <tr>
+                          <td class="dm-ink" style="font-weight:500;font-size:16px;color:#3a3740;padding:6px 0;">Shipping</td>
+                          <td align="right" style="font-weight:700;font-size:16px;color:#ff6f75;padding:6px 0;">FREE</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <!-- divider -->
+                  <tr><td style="padding:10px 24px 0 24px;"><div class="dm-line" style="border-top:1px solid #eceaef;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+                  <!-- total -->
+                  <tr>
+                    <td style="padding:14px 24px 22px 24px;">
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'Manrope',sans-serif;">
+                        <tr>
+                          <td class="dm-ink" style="font-weight:800;font-size:21px;color:#191420;">Total</td>
+                          <td class="dm-ink" align="right" style="font-weight:800;font-size:21px;color:#191420;">{{.Total}}</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- ================= SHIPPING ADDRESS ================= -->
+            <tr>
+              <td class="px dm-paper" style="background:#ffffff;padding:34px 40px 0 40px;">
+                <div style="font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:0.12em;color:#8b8890;">SHIPPING ADDRESS</div>
+                <div class="dm-ink" style="font-family:'Manrope',sans-serif;font-weight:500;font-size:15px;line-height:1.6;color:#3a3740;margin-top:12px;">
+                  {{.ShipName}}<br>{{.ShipStreet}}<br>{{if .ShipApt}}{{.ShipApt}}<br>{{end}}{{.ShipCity}}, {{.ShipState}} {{.ShipZip}}<br>United States
+                </div>
+              </td>
+            </tr>
+
+            <!-- refund note -->
+            <tr>
+              <td class="px dm-paper" style="background:#ffffff;padding:30px 40px 44px 40px;">
+                <div class="dm-soft" style="font-family:'Manrope',sans-serif;font-weight:500;font-size:14px;line-height:1.6;color:#6b6870;">Your card has been charged. If your physician doesn't approve your prescription, you'll get a <strong class="dm-ink" style="font-weight:800;color:#191420;">full refund</strong>. No questions asked.</div>
+              </td>
+            </tr>
+
+            <!-- ================= WAVE + PINK CREATIVE ================= -->
+            <tr>
+              <td style="padding:0;background:#ffffff;font-size:0;line-height:0;">
+                <div class="dm-paper" style="background:#ffffff;font-size:0;line-height:0;">
+                  <svg width="100%" height="54" viewBox="0 0 600 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+                    <path class="wave-paper" d="M0,0 L600,0 L600,20 C470,54 400,54 300,34 C210,16 120,10 0,44 Z" fill="#ffffff"></path>
+                    <path d="M0,44 C120,10 210,16 300,34 C400,54 470,54 600,20 L600,54 L0,54 Z" fill="#ff6971"></path>
+                  </svg>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0;background:#ff6971;background:linear-gradient(180deg,#ff6971 0%,#ff7d73 45%,#ff8b74 72%,#ff9475 100%);">
+                <div style="position:relative;">
+
+                  <!-- heading -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td class="px" style="padding:26px 40px 8px 40px;text-align:center;">
+                        <div class="serif h-serif" style="font-family:'Alegreya',Georgia,'Times New Roman',serif;font-weight:700;font-size:44px;line-height:1.1;color:#ffffff;">Here's&nbsp; what the next few days look like</div>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <!-- timeline + vial creative (single transparent PNG on the gradient) -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td class="px" style="padding:18px 30px 30px 30px;">
+                      <img src="{{.AssetsBaseURL}}/order-confirmation/order-confirmation-center-part.png" alt="Your first days: within 24 hrs physician review complete, within 48 hrs your medication ships, 3-5 days arrives at your door, night of arrival your first injection. Same price at every dose, forever." width="540" style="width:100%;max-width:540px;height:auto;display:block;margin:0 auto;">
+                    </td></tr>
+                  </table>
+
+                  <!-- care team card -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td class="px" style="padding:0 40px 4px 40px;">
+                      <img src="{{.AssetsBaseURL}}/brand/care-team-labeled.jpg" alt="Your Care Team - Board-certified physicians, reviewing your intake" width="520" style="width:100%;max-width:520px;border-radius:22px;display:block;margin:0 auto;">
+                    </td></tr>
+                  </table>
+
+                  <!-- portal cta -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td class="px" style="padding:34px 40px 0 40px;text-align:center;">
+                      <div class="serif h-portal" style="font-family:'Alegreya',Georgia,'Times New Roman',serif;font-weight:700;font-size:27px;line-height:1.2;color:#ffffff;">While you wait, access your portal</div>
+                      <div style="font-family:'Manrope',sans-serif;font-weight:500;font-size:15px;line-height:1.55;color:#ffeae6;margin-top:12px;">this is where you'll track your review, message your care team and manage everything.</div>
+                    </td></tr>
+                    <tr><td class="px" align="center" style="padding:26px 40px 0 40px;text-align:center;">
+                      <!--[if mso]>
+                      <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{.PatientPortalURL}}/dashboard" style="height:56px;v-text-anchor:middle;width:280px;" arcsize="50%" strokecolor="#0d0b10" fillcolor="#0d0b10">
+                        <w:anchorlock/>
+                        <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:2px;">OPEN MY PORTAL</center>
+                      </v:roundrect>
+                      <![endif]-->
+                      <!--[if !mso]><!-->
+                      <a href="{{.PatientPortalURL}}/dashboard" class="btn-a" style="display:inline-block;background-color:#0d0b10;border-radius:999px;padding:18px 44px;font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;letter-spacing:0.14em;color:#ffffff;text-align:center;text-decoration:none;">OPEN MY PORTAL</a>
+                      <!--<![endif]-->
+                    </td></tr>
+                    <tr><td class="px" style="padding:22px 40px 0 40px;text-align:center;">
+                      <div style="font-family:'Manrope',sans-serif;font-weight:500;font-size:14px;color:#fff1ee;">Questions? Reply to this email or reach us at <a href="mailto:support@yourdomain.com" style="font-weight:800;color:#ffffff;text-decoration:underline;">support@yourdomain.com</a></div>
+                    </td></tr>
+                  </table>
+
+                  <!-- socials -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td align="center" style="padding:34px 40px 40px 40px;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                        <td style="padding:0 14px;"><a href="https://instagram.com/yourcompany"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#0d0b10" stroke-width="2"/><circle cx="12" cy="12" r="4.6" stroke="#0d0b10" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.5" fill="#0d0b10"/></svg></a></td>
+                        <td style="padding:0 14px;"><a href="https://tiktok.com/@yourcompany"><svg width="30" height="34" viewBox="0 0 22 24" fill="#0d0b10" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 0c.35 2.02 1.5 3.62 3.5 4.02v3.4c-1.32.13-2.55-.2-3.7-.86v6.9c0 3.9-2.98 6.94-6.75 6.94A6.55 6.55 0 0 1 3 13.9a6.5 6.5 0 0 1 6.05-6.5v3.5a2.95 2.95 0 0 0-2.3 4.86 2.9 2.9 0 0 0 5.2-1.8V0h4.55z"/></svg></a></td>
+                        <td style="padding:0 14px;"><a href="https://youtube.com/@yourcompany"><svg width="42" height="30" viewBox="0 0 28 20" fill="#0d0b10" xmlns="http://www.w3.org/2000/svg"><path d="M27.4 3.12A3.52 3.52 0 0 0 24.93.63C22.75.05 14 .05 14 .05S5.25.05 3.07.63A3.52 3.52 0 0 0 .6 3.12C.02 5.32 0 10 0 10s.02 4.68.6 6.88a3.52 3.52 0 0 0 2.47 2.49C5.25 19.95 14 19.95 14 19.95s8.75 0 10.93-.58a3.52 3.52 0 0 0 2.47-2.49C28 14.68 28 10 28 10s0-4.68-.6-6.88zM11.2 14.2V5.8L18.4 10z"/></svg></a></td>
+                        <td style="padding:0 14px;"><a href="https://pinterest.com/yourcompany"><svg width="34" height="34" viewBox="0 0 24 24" fill="#0d0b10" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.5A10.5 10.5 0 0 0 8.2 21.8c-.08-.86-.16-2.18.03-3.12.18-.82 1.14-5.24 1.14-5.24s-.29-.58-.29-1.44c0-1.35.78-2.36 1.76-2.36.83 0 1.23.62 1.23 1.37 0 .84-.53 2.08-.8 3.24-.24.96.48 1.75 1.44 1.75 1.72 0 3.04-1.82 3.04-4.44 0-2.32-1.67-3.94-4.04-3.94-2.76 0-4.38 2.06-4.38 4.2 0 .83.32 1.72.72 2.2.08.1.09.18.06.28l-.27 1.1c-.04.17-.14.21-.32.13-1.2-.56-1.96-2.32-1.96-3.74 0-3.05 2.22-5.85 6.4-5.85 3.36 0 5.97 2.4 5.97 5.6 0 3.34-2.1 6.02-5.02 6.02-.98 0-1.9-.5-2.22-1.1l-.6 2.3c-.22.84-.8 1.9-1.2 2.54A10.5 10.5 0 1 0 12 1.5z"/></svg></a></td>
+                      </tr></table>
+                    </td></tr>
+                  </table>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- ================= FOOTER (locked dark) ================= -->
+            <tr>
+              <td class="dm-body" bgcolor="#0d0c0f" style="background:#f2f2f2;padding:0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" class="footer-lock" style="background:#000000;border-radius:28px 28px 0 0;">
+                  <tr>
+                    <td class="px footer-lock" bgcolor="#000000" style="background:#000000;padding:44px 40px 0 40px;">
+                      <div style="font-family:'Manrope',sans-serif;font-weight:400;font-size:14px;line-height:1.65;color:#8f8f92;">&copy; 2026 Your Company, Inc.<br>123 Example Street, Suite 100, Wilmington, DE 19801</div>
+                      <div style="font-family:'Manrope',sans-serif;font-weight:500;font-size:14px;color:#b3b3b6;margin-top:16px;">
+                        <a href="{{.FrontendURL}}/privacy" style="color:#b3b3b6;text-decoration:underline;">Privacy</a>
+                        <span style="display:inline-block;width:24px;">&nbsp;</span>
+                        <a href="{{.FrontendURL}}/terms" style="color:#b3b3b6;text-decoration:underline;">Terms</a>
+                        <span style="color:#4a4a4d;padding:0 12px;">|</span>
+                        <a href="{{.FrontendURL}}/unsubscribe" style="color:#b3b3b6;text-decoration:underline;">Unsubscribe</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" class="px footer-lock" bgcolor="#000000" style="background:#000000;padding:40px 40px 6px 40px;">
+                      <img src="{{.AssetsBaseURL}}/order-confirmation/footer-logos.png" alt="LegitScript Certified. Made in USA. HIPAA Compliant." width="400" style="width:100%;max-width:400px;height:auto;display:block;margin:0 auto;">
+                    </td>
+                  </tr>
+                  <tr><td class="footer-lock" bgcolor="#000000" style="background:#000000;padding:24px 0 0 0;font-size:0;line-height:0;"><img src="{{.AssetsBaseURL}}/order-confirmation/footer-yourcompany.png" alt="yourcompany" width="600" style="width:100%;max-width:600px;height:auto;display:block;border-radius:0 0 28px 28px;"></td></tr>
+                </table>
+              </td>
+            </tr>
+
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+</html>

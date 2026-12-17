@@ -1,0 +1,2 @@
+-- No-op. Re-asserts columns/constraints owned by migration 039; rolling them back is
+-- 039's job, not this reconciliation migration's.

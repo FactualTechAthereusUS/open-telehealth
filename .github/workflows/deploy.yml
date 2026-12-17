@@ -1,0 +1,137 @@
+# =============================================================================
+# TEMPLATE — NOT WIRED UP. Every account id, role name, instance id and hostname
+# below is a placeholder. This workflow will fail until you replace them with
+# your own, or delete this file.
+#
+# Replace: the AWS account id in role-to-assume, the role name, ECR_REPO,
+# INSTANCE_ID, the .env.production path on the host, and the health-check
+# hostname at the bottom.
+#
+# It is kept because the SHAPE is worth copying: pull the new image BEFORE
+# removing the old container, and health-check a real endpoint rather than only
+# the liveness probe. See docs/DEPLOYMENT.md.
+# =============================================================================
+
+name: Deploy backend
+
+# Push to main and the backend goes live, the same way Vercel already handles the
+# frontend. Before this existed every deploy was someone remembering to run
+# scripts/build-and-push.sh by hand, which is why production sat on a week-old
+# image.
+on:
+  # Disabled on push while this is a template. Once you have replaced every
+  # placeholder above, uncomment this block to deploy on every push to main.
+  #
+  # push:
+  #   branches: [main]
+  #   # Docs and local tooling cannot change the running service.
+  #   paths-ignore:
+  #     - "**.md"
+  #     - "docs/**"
+  #     - "tech-docs/**"
+  workflow_dispatch:
+
+concurrency:
+  # Never let two deploys race for the same container.
+  group: deploy-backend
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPO: open-telehealth
+  INSTANCE_ID: i-0000000000000000
+  CONTAINER: open-telehealth
+
+permissions:
+  # id-token is what lets us assume the AWS role via OIDC — no stored keys.
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    # ARM runner: the target is a t4g (Graviton), so building natively avoids
+    # emulating arm64 on x86, which is several times slower.
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::000000000000:role/your-github-deploy-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push
+        id: build
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          # Tag with the commit sha so every deploy is traceable to code, and
+          # move :latest so the box can always pull the newest.
+          TAG="sha-${GITHUB_SHA::7}"
+          IMAGE="$REGISTRY/$ECR_REPO"
+          docker build --platform linux/arm64 -t "$IMAGE:$TAG" -t "$IMAGE:latest" .
+          docker push "$IMAGE:$TAG"
+          docker push "$IMAGE:latest"
+          echo "image=$IMAGE:$TAG" >> "$GITHUB_OUTPUT"
+          echo "Pushed $IMAGE:$TAG"
+
+      - name: Restart the container on EC2
+        env:
+          IMAGE: ${{ steps.build.outputs.image }}
+        run: |
+          set -euo pipefail
+          # The old container is only removed after the new image has been
+          # pulled, so a failed pull leaves the running service untouched.
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --comment "deploy $IMAGE" \
+            --parameters "commands=[\"set -e\", \
+              \"aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin ${IMAGE%%/*}\", \
+              \"docker pull $IMAGE\", \
+              \"docker rm -f $CONTAINER || true\", \
+              \"docker run -d --name $CONTAINER --restart unless-stopped -p 8080:8080 --env-file /home/ubuntu/open-telehealth/.env.production -v /home/ubuntu/logs:/logs $IMAGE\", \
+              \"docker image prune -f\"]" \
+            --query 'Command.CommandId' --output text)
+
+          echo "SSM command: $CMD_ID"
+          aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" || true
+
+          STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query Status --output text)
+          echo "--- stdout ---"
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text
+          if [ "$STATUS" != "Success" ]; then
+            echo "--- stderr ---"
+            aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query StandardErrorContent --output text
+            exit 1
+          fi
+
+      - name: Health check
+        run: |
+          set -euo pipefail
+          # Through the public hostname, not the container port: 8080 is closed at
+          # the security group and HAProxy fronts it on 443. Checking the port
+          # directly would fail a perfectly good deploy.
+          #
+          # The container runs migrations before serving, so give it room to boot
+          # before calling the deploy bad.
+          for i in $(seq 1 30); do
+            if curl -fsS -m 5 https://api.yourdomain.com/health > /tmp/health.json 2>/dev/null; then
+              echo "healthy: $(cat /tmp/health.json)"
+              # Prove a real endpoint works, not just the liveness probe.
+              curl -fsS -m 10 https://api.yourdomain.com/api/v1/prices > /dev/null \
+                && echo "prices endpoint OK" && exit 0
+              echo "health passed but /api/v1/prices failed"; exit 1
+            fi
+            sleep 5
+          done
+          echo "Health check never passed. Roll back with:"
+          echo "  aws ssm send-command --instance-ids $INSTANCE_ID --document-name AWS-RunShellScript \\"
+          echo "    --parameters 'commands=[\"docker rm -f $CONTAINER\",\"docker run -d --name $CONTAINER --restart unless-stopped -p 8080:8080 --env-file /home/ubuntu/open-telehealth/.env.production -v /home/ubuntu/logs:/logs 000000000000.dkr.ecr.us-east-1.amazonaws.com/$ECR_REPO:v23\"]'"
+          exit 1
